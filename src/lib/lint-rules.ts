@@ -129,14 +129,14 @@ function checkLlmGenerated(content: string, file: string): LintResult[] {
 // --- Rule 5: missing-sections ---
 const REQUIRED_SECTIONS: Record<string, string[][]> = {
   "CLAUDE.md": [
-    ["overview", "project"],
-    ["stack", "tech", "technology"],
-    ["convention", "pattern", "rules"],
+    ["overview", "project", "about", "what", "purpose", "building"],
+    ["stack", "tech", "technology", "language", "framework", "tools", "coding", "principle"],
+    ["convention", "pattern", "rules", "standard", "guideline", "style", "checklist", "shipping"],
   ],
   "AGENTS.md": [
-    ["workspace", "project"],
-    ["safety", "security", "rules"],
-    ["agent", "behavior"],
+    ["workspace", "project", "session", "directory", "layout", "every session", "memory"],
+    ["safety", "security", "rules", "operator", "mindset"],
+    ["agent", "behavior", "heartbeat", "group chat", "group", "messaging"],
   ],
 };
 
