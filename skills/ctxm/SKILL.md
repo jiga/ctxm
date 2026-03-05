@@ -1,11 +1,18 @@
 ---
 name: ctxm
 description: "Scaffold, lint, and maintain CLAUDE.md and AGENTS.md context files for AI coding agents. Use when: (1) a project is missing CLAUDE.md or AGENTS.md and you need to create them, (2) user asks to scaffold or set up agent context files, (3) user asks to check, lint, or validate existing CLAUDE.md/AGENTS.md quality, (4) context files are stale or may contain AI-generated boilerplate, (5) setting up a new project for use with Claude Code, Codex, Cursor, or Gemini CLI."
+license: MIT
+compatibility: Requires bun and ctxm installed globally (cd ~/projects/ctxm && bun link). Works with Claude Code, Codex, Cursor, Gemini CLI, and any agent that reads markdown.
+metadata:
+  author: j2p2
+  version: "0.1.0"
+  homepage: https://github.com/j2p2/ctxm
+allowed-tools: Bash(ctxm:*) Bash(bun:*)
 ---
 
 # ctxm
 
-CLI tool for scaffolding and linting AI context files. Requires `bun` and `ctxm` installed globally (`bun link` in the ctxm project).
+CLI tool for scaffolding and linting AI context files.
 
 **Install check:**
 ```bash
@@ -19,7 +26,6 @@ which ctxm || echo "not installed — run: cd ~/projects/ctxm && bun link"
 Runs a 5-question interview + auto-detects the project stack, then writes `CLAUDE.md` and `AGENTS.md`.
 
 ```bash
-# Run in the target project directory
 cd /path/to/project
 ctxm init
 ```
@@ -41,17 +47,10 @@ Existing `.cursorrules` / `CLAUDE.md` are detected and you're offered to import 
 ## ctxm lint — Quality check existing files
 
 ```bash
-# Lint current directory
-ctxm lint
-
-# Lint a specific project
-ctxm lint --path /path/to/project
-
-# JSON output for CI
-ctxm lint --json
-
-# CI mode (non-zero exit on any finding)
-ctxm lint --ci
+ctxm lint                          # lint current directory
+ctxm lint --path /path/to/project  # lint a specific project
+ctxm lint --json                   # JSON output
+ctxm lint --ci                     # CI mode, non-zero exit on any finding
 ```
 
 **Exit codes:** `0` clean · `1` warnings · `2` errors
@@ -60,44 +59,25 @@ ctxm lint --ci
 
 | Rule | Severity | What it catches |
 |------|----------|-----------------|
-| `too-generic` | warn | Sections < 100 chars — too vague to help the agent |
-| `no-antipatterns` | warn | No "never/don't/avoid" language — missing guardrails |
-| `stale` | warn | File >30 days old with git commits since last update |
-| `llm-generated` | **error** | AI boilerplate ("comprehensive", "leverage", "delve", "certainly") — proven −20% task success |
-| `missing-sections` | warn | Missing Overview, Stack, or Convention H2 sections |
+| `too-generic` | warn | Sections < 100 chars |
+| `no-antipatterns` | warn | No "never/don't/avoid" language |
+| `stale` | warn | File >30 days old with git commits since |
+| `llm-generated` | **error** | AI boilerplate — proven −20% task success |
+| `missing-sections` | warn | Missing Overview, Stack, or Convention H2s |
 
----
-
-## Interpreting lint output
-
-- **`llm-generated` errors** → rewrite that section in the user's own voice; remove filler phrases
-- **`stale` warnings** → run `ctxm init` again or manually update the affected sections  
-- **`missing-sections` warnings** → add the missing H2 sections; they're required for agents to parse context reliably
-- **`too-generic` warnings** → expand the flagged section with specific details, file paths, or examples
+See [references/lint-rules.md](references/lint-rules.md) for rule details and fix guidance.
 
 ---
 
 ## Typical workflow
 
 ```bash
-# New project — scaffold from scratch
-cd ~/projects/my-app
-ctxm init
+# New project
+cd ~/my-app && ctxm init
 
-# Existing project — check quality
+# Check quality
 ctxm lint
 
-# After fixing warnings — verify clean
-ctxm lint && echo "✓ context files healthy"
-
-# CI gate — fail build if context is stale or has AI boilerplate
+# CI gate
 ctxm lint --ci
 ```
-
----
-
-## Notes
-
-- ctxm is tool-agnostic: generates files that work with Claude Code, Codex, Cursor, Gemini CLI, and any agent that reads markdown
-- Files are written with the user's exact answers, not paraphrased — keep them specific
-- See `references/lint-rules.md` for detailed rule logic and customization guidance
