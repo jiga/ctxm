@@ -20,6 +20,7 @@ program
   .command("lint")
   .description("Score existing CLAUDE.md / AGENTS.md quality")
   .option("--json", "Output results as JSON")
+  .option("--ci", "CI mode: JSON output, non-zero exit on any finding")
   .option("--path <dir>", "Directory to lint", ".")
   .action(lintCommand);
 

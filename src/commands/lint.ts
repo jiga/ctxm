@@ -13,11 +13,11 @@ function severityIcon(severity: string): string {
   return severity === "error" ? `${RED}ERROR${RESET}` : `${YELLOW}WARN${RESET}`;
 }
 
-export function lintCommand(opts: { json?: boolean; path?: string }): void {
+export function lintCommand(opts: { json?: boolean; path?: string; ci?: boolean }): void {
   const dir = resolve(opts.path || ".");
   const results = lintDirectory(dir);
 
-  if (opts.json) {
+  if (opts.json || opts.ci) {
     console.log(JSON.stringify(results, null, 2));
   } else {
     console.log(`\n${BOLD}ctxm lint${RESET} — ${dir}\n`);
