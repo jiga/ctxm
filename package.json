@@ -4,10 +4,13 @@
   "description": "AI context file manager — scaffold, lint, and maintain CLAUDE.md / AGENTS.md",
   "type": "module",
   "bin": {
-    "ctxm": "src/index.ts"
+    "ctxm": "dist/ctxm"
   },
   "scripts": {
     "start": "bun run src/index.ts",
+    "build": "bun build --compile src/index.ts --outfile dist/ctxm --target bun",
+    "prepare": "bun run build",
+    "dev": "bun run src/index.ts",
     "typecheck": "bun x tsc --noEmit"
   },
   "dependencies": {
