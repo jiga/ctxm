@@ -6,7 +6,10 @@
   "bin": {
     "ctxm": "dist/index.js"
   },
-  "files": ["dist", "skill", "skills", "README.md"],
+  "files": ["dist", "plugin", "skill", "skills", "README.md"],
+  "openclaw": {
+    "extensions": ["./plugin/ctxm.plugin.ts"]
+  },
   "scripts": {
     "start": "bun run src/index.ts",
     "build": "tsup",

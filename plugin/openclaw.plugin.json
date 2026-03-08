@@ -1,0 +1,33 @@
+{
+  "id": "ctxm",
+  "name": "ctxm — Context File Manager",
+  "description": "Auto-inject and lint CLAUDE.md / AGENTS.md on every agent turn. Catches AI-generated boilerplate proven to degrade task success by 20%.",
+  "version": "0.1.0",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "autoInject": {
+        "type": "boolean",
+        "default": true,
+        "description": "Auto-inject CLAUDE.md/AGENTS.md into every agent turn via before_prompt_build"
+      },
+      "warnOnIssues": {
+        "type": "boolean",
+        "default": true,
+        "description": "Append quality warnings to system context when lint errors are found"
+      }
+    }
+  },
+  "uiHints": {
+    "autoInject": {
+      "label": "Auto-inject context files",
+      "description": "Prepend CLAUDE.md / AGENTS.md to every agent turn"
+    },
+    "warnOnIssues": {
+      "label": "Warn on quality issues",
+      "description": "Append lint warnings when context files have errors"
+    }
+  },
+  "skills": ["../skill"]
+}
