@@ -1,0 +1,104 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-node:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - run: bun install
+
+      - run: bun run build
+
+      - run: node dist/index.js --version
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: node-bundle
+          path: dist/index.js
+
+  build-binaries:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - target: bun-linux-x64-modern
+            artifact: ctxm-linux-x64
+          - target: bun-linux-arm64
+            artifact: ctxm-linux-arm64
+          - target: bun-darwin-x64
+            artifact: ctxm-darwin-x64
+          - target: bun-darwin-arm64
+            artifact: ctxm-darwin-arm64
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - run: bun install
+
+      - run: bun build --compile src/index.ts --target ${{ matrix.target }} --outfile ${{ matrix.artifact }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.artifact }}
+
+  release:
+    needs: [build-node, build-binaries]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create ${{ github.ref_name }} \
+            artifacts/ctxm-linux-x64/ctxm-linux-x64 \
+            artifacts/ctxm-linux-arm64/ctxm-linux-arm64 \
+            artifacts/ctxm-darwin-x64/ctxm-darwin-x64 \
+            artifacts/ctxm-darwin-arm64/ctxm-darwin-arm64 \
+            --title "ctxm ${{ github.ref_name }}" \
+            --generate-notes
+
+  publish-npm:
+    needs: [release]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: https://registry.npmjs.org
+
+      - run: bun install
+
+      - run: bun run build
+
+      - run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN }}
