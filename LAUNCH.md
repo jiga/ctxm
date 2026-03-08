@@ -26,6 +26,8 @@ Been using Claude Code daily and noticed a pattern: the projects where I took ti
 - Only ~5% of repos have any context file at all
 - LLM-generated context files = **−20% task success** (agents trained on human-style instructions interpret human-style context better)
 
+ETH Zurich just published independent confirmation (March 2026, arXiv:2602.11988): they tested 138 real-world Python tasks across Claude 3.5, GPT-5, and Qwen Code. LLM-generated context files degraded task success rates. Human-written files helped only when they contained **non-inferable specifics** (custom build commands, niche tooling). Generic advice = noise. The paper's recommendation is exactly what ctxm enforces.
+
 So I built a tool this morning.
 
 **ctxm init** — 5-question interview + auto-detects your stack → writes CLAUDE.md + AGENTS.md with your actual answers verbatim (no AI fluff)
@@ -66,7 +68,17 @@ Would love feedback — especially on the lint rules. What else should it catch?
 Submit at: https://agentskills.io/submit (check if form exists)
 Skill package: `projects/ctxm/skill/` (already validated)
 
-## 5. After launch — watch for:
+## 5. Homebrew Tap Setup
+1. Create a new GitHub repo: `gh repo create homebrew-ctxm --public --description "Homebrew tap for ctxm"`
+2. Copy `Formula/ctxm.rb` into the new repo
+3. After first release, compute SHA256s and update the formula:
+   ```bash
+   shasum -a 256 dist/bin/ctxm-*
+   ```
+4. Push updated formula to `homebrew-ctxm` repo
+5. Verify: `brew tap j2p2/ctxm && brew install ctxm && ctxm --version`
+
+## 6. After launch — watch for:
 - GitHub stars (goal: 50 in first 48h)
 - Issues/PRs (DX feedback)
 - r/ClaudeCode comments (feature requests)

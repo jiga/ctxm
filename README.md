@@ -24,23 +24,25 @@ The problem: these files are hand-written once, then forgotten. They rot. `ctxm`
 
 ## Install
 
-**Option 1 — bun (recommended, fastest)**
-```bash
-# Install bun if needed: curl -fsSL https://bun.sh/install | bash
-git clone https://github.com/j2p2/ctxm
-cd ctxm && bun install && bun link
-```
-
-**Option 2 — npm global install (after build)**
-```bash
-git clone https://github.com/j2p2/ctxm
-cd ctxm && bun install && npm install -g .
-```
-
-**Option 3 — npx (no install)**
-```bash
-# coming soon via npm registry
+### npx (no install)
+```sh
 npx ctxm init
+```
+
+### npm (global)
+```sh
+npm install -g ctxm
+```
+
+### Homebrew
+```sh
+brew tap j2p2/ctxm
+brew install ctxm
+```
+
+### bun
+```sh
+bunx ctxm init
 ```
 
 ---

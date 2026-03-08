@@ -1,5 +1,3 @@
-#!/usr/bin/env bun
-
 import { Command } from "commander";
 import { initCommand } from "./commands/init.js";
 import { lintCommand } from "./commands/lint.js";
