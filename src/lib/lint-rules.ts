@@ -22,7 +22,7 @@ function checkTooGeneric(content: string, file: string): LintResult[] {
     const name = nameMatch[1].trim();
     const body = section.slice(nameMatch[0].length).trim();
 
-    if (body.length < 100) {
+    if (body.length < 60) {
       results.push({
         rule: "too-generic",
         severity: "warn",
@@ -37,8 +37,9 @@ function checkTooGeneric(content: string, file: string): LintResult[] {
 
 // --- Rule 2: no-antipatterns ---
 function checkNoAntipatterns(content: string, file: string): LintResult[] {
-  const antiPatternWords = /\b(never|don'?t|avoid|do not|must not|forbidden|prohibited|refrain from|ought not|should not)\b/i;
-  if (!antiPatternWords.test(content)) {
+  const antiPatternWords = /\b(never|don'?t|avoid|do not|must not|forbidden|prohibited|refrain from|ought not|should not|not recommended)\b/ig;
+  const matches = content.match(antiPatternWords) || [];
+  if (matches.length < 2) {
     return [
       {
         rule: "no-antipatterns",
@@ -113,7 +114,7 @@ function checkLlmGenerated(content: string, file: string): LintResult[] {
   const lower = content.toLowerCase();
   const found = LLM_PHRASES.filter((phrase) => lower.includes(phrase));
 
-  if (found.length >= 2) {
+  if (found.length >= 3) {
     return [
       {
         rule: "llm-generated",
