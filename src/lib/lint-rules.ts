@@ -37,7 +37,7 @@ function checkTooGeneric(content: string, file: string): LintResult[] {
 
 // --- Rule 2: no-antipatterns ---
 function checkNoAntipatterns(content: string, file: string): LintResult[] {
-  const antiPatternWords = /\b(never|don'?t|avoid|do not|must not|forbidden|prohibited)\b/i;
+  const antiPatternWords = /\b(never|don'?t|avoid|do not|must not|forbidden|prohibited|refrain from|ought not|should not)\b/i;
   if (!antiPatternWords.test(content)) {
     return [
       {
@@ -130,7 +130,7 @@ function checkLlmGenerated(content: string, file: string): LintResult[] {
 const REQUIRED_SECTIONS: Record<string, string[][]> = {
   "CLAUDE.md": [
     ["overview", "project", "about", "what", "purpose", "building"],
-    ["stack", "tech", "technology", "language", "framework", "tools", "coding", "principle"],
+    ["stack", "tech", "technology", "language", "framework", "tools", "coding", "principle", "architecture", "infra", "dependencies", "service"],
     ["convention", "pattern", "rules", "standard", "guideline", "style", "checklist", "shipping"],
   ],
   "AGENTS.md": [
